@@ -9,20 +9,30 @@
 int my_strlen(const char *str)
 {
 	/* TODO */
+	int cnt = 0;
 
-	/**
-	 * The cast to (void) is used to avoid a compiler warning. Remove the line
-	 * below to find out what the warning is.
-	 *
-	 * Remove this cast when implementing the function.
-	 */
-	(void) str;
+	if (!*str) {
+		return 0;
+	}
 
-	return -1;
+	while (*(str + cnt)) {
+		cnt++;
+	}
+
+	return cnt;
 }
 
 void equality_check(const char *str)
 {
 	/* TODO */
-	(void) str;
+	int i = 0, location = 0;
+	int len = my_strlen(str);
+
+	while (*(str + i)) {
+		location = (i + (1 << i)) % len;
+		if (!(*(str + i) ^ *(str + location))) {
+			printf("Address of %c: %p\n", *(str + i), str + i);
+		}
+		i++;
+	}
 }

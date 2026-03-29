@@ -8,7 +8,10 @@
 
 int main(void)
 {
-	/* TODO: Test functions */
+	char *str = "aac";
+
+	printf("len(\"%s\") = %d\n", str, my_strlen(str));
+	equality_check(str);
 
 	return 0;
 }
