@@ -3,6 +3,8 @@
 #ifndef __PIXEL_H__
 #define __PIXEL_H__
 
+#define GET_PIXEL(a, i ,j) (*(*((a) + (i)) + (j)))
+
 struct pixel {
 	unsigned char R;
 	unsigned char G;
