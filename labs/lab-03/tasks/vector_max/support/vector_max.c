@@ -7,10 +7,19 @@
 int vector_max(int *v, int len)
 {
 	int max;
-	unsigned int i;
+	unsigned int i = 1;
+	max = v[0];
 
-	/**
-	 * TODO: Implement finding the maximum value in the vector
-	 */
-	return -1;
+	L0:
+		if (v[i] > max) {
+			max = v[i];
+		}
+
+		i++;
+
+		if (i < len) {
+			goto L0;
+		}
+
+	return max;
 }
