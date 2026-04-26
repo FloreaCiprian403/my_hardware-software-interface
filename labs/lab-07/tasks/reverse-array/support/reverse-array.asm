@@ -19,7 +19,11 @@ main:
     ; TODO retrieve the elements (pop) from the stack into the output array
 
     PRINTF64 `Reversed array: \n\x0`
-    xor rcx, rcx
+    xor rcx, rcx; pentru initializare
+
+loop:
+    
+
 print_array:
     mov rdx, [output + 8 * rcx]
     PRINTF64 `%ld\n\x0`, rdx
