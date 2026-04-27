@@ -21,7 +21,9 @@ main:
     PRINTF64 `%u\n\x0`, rbx ; print the second set
 
     ; TODO1: reunion of the two sets
-
+    mov r9, rax
+    or r9, rbx
+    PRINTF64 `%u\n\x0`, r9
 
     ; TODO2: adding an element to a set
 
@@ -36,7 +38,9 @@ main:
 
 
     ; TODO6: difference of two sets
-
+    mov r9, rax
+    xor r9, rbx
+    PRINTF64 `%u\n\x0`, r9
     xor rax, rax
 
     leave
