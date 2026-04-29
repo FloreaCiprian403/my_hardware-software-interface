@@ -36,10 +36,37 @@ main:
     PRINTF64 `Remainder: %hhu\n\x0`, rbx
 
     ; TODO: Calculate quotient and remainder for dividend2 / divisor2.
+    mov ax, word [dividend2]
+    mov dx, word [dividend2 + 2]
+    mov bx, word [divisor2]
+    div bx
+
+    xor rbx, rbx
+    mov bx, ax
+    PRINTF64 `Quotient: %hu\n\x0`, rbx
+
+    xor rbx, rbx
+    mov bx, dx
+    PRINTF64 `Remainder: %hu\n\x0`, rbx
 
     ; TODO: Calculate quotient and remainder for dividend3 / divisor3.
+    xor rdx, rdx
+    mov rax, qword [dividend3]
+    mov rcx, qword [divisor3]
+    div rcx
+
+    PRINTF64 `Quotient: %lu\n\x0`, rax
+    PRINTF64 `Remainder: %lu\n\x0`, rdx
 
     ; TODO: Calculate quotient and remainder for dividend4 / divisor4.
+    mov rax, qword [dividend4]
+    mov rdx, qword [dividend4 + 8]
+    mov r8, qword [divisor4]
+    div r8
+
+    PRINTF64 `Quotient: %lu\n\x0`, rax
+    PRINTF64 `Remainder: %lu\n\x0`, rdx
+
 
     leave
     ret
