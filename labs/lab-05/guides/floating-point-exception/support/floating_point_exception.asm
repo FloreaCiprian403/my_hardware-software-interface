@@ -11,6 +11,7 @@ main:
     mov rbp, rsp
     xor rax, rax
     xor rbx, rbx
+    xor rdx, rdx
 
     ; using 8 bit unsigned division, the result/quotient needs to be in the range [0, 255]
     ; 22891 / 2 = 11445, thus we will have an overflow, causing a floating point exception
@@ -19,15 +20,14 @@ main:
     ;        2) change the register sizes such that the division does not overflow
 
     mov ax, 22891
-    mov bl, 2
-    div bl
-
+    mov bx, 2
+    div bx
     ; quotient is stored in al
-    PRINTF64 `Result is: %hhu\n\0`, rax
+    PRINTF64 `Result is: %hhu\n\0`, rdx
 
     ; remainder is stored in ah, thus we need to shift it to the right by 8 bits
     shr rax, 8
-    PRINTF64 `Result is: %hhu\n\0`, rax
+    PRINTF64 `Result is: %hhu\n\0`, rdx
 
     leave
     ret

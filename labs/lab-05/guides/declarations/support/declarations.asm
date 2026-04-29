@@ -43,7 +43,7 @@ main:
     xor rax, rax
     mov rcx, ARRAY_SIZE
 
-    mov al, [var]
+    mov al, [var + 1]
 
     PRINTF64 `var: %d\n\x0`, rax
 
