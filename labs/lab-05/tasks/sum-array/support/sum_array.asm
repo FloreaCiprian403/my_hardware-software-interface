@@ -30,13 +30,59 @@ add_byte_array_element:
 
     PRINTF64 `Byte array sum: %u\n\x0`, rax
 
+    xor rax, rax
+    xor rdx, rdx
+    mov rcx, ARRAY_SIZE
+
     ; TODO Compute sum for elements in word_array
+add_word_array_element:
+    mov dx, word [word_array + rcx * 2 - 2]
+    add rax, rdx
+    loop add_word_array_element
+
+    PRINTF64 `Word array sum: %u\n\x0`, rax
+
+    xor rax, rax
+    xor rdx, rdx
+    mov rcx, ARRAY_SIZE
 
     ; TODO Compute sum for elements in dword_array
+add_dword_array_element:
+    mov edx, dword [dword_array + rcx * 4 - 4]
+    add rax, rdx
+    loop add_dword_array_element
+
+    PRINTF64 `Dword array sum: %u\n\x0`, rax
+
+    xor rax, rax
+    xor rdx, rdx
+    mov rcx, ARRAY_SIZE
 
     ; TODO Compute sum for elements in qword_array
+add_qword_array_element:
+    add rax, qword [qword_array + rcx * 8 - 8]
+    loop add_qword_array_element
 
+    PRINTF64 `Qword array sum: %lu\n\x0`, rax
     ; TODO Compute sum for elements in big_qword_array
 
+;preluat din solutia lor, dar inteles
+    mov r8, 0
+
+    mov rax, qword [big_qword_array]
+    add rax, qword [big_qword_array + 8]
+    jnc no_first_carry
+    inc r8
+no_first_carry:
+
+    add rax, qword [big_qword_array + 16]
+    jnc no_second_carry
+    inc r8
+no_second_carry:
+
+    PRINTF64 `128-bit addition example: 0x%lx%016lx\n\x0`, r8, rax
+
+    leave
+    ret
     leave
     ret
