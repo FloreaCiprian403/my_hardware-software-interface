@@ -38,9 +38,11 @@ main:
 
     ; TODO: Update name, surname, birth_year, gender and age such that:
     ; birth_year is 1993
+    mov word [sample_student + birth_year], 1993
     ; age is 22
+    mov byte [sample_student + age], 22
     ; group is '323CA'
-
+    mov byte [sample_student + group + 2], '3'
     lea rsi, [sample_student + name]
     mov rdi, format_name
     call printf
